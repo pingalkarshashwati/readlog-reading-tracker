@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0A0A0A" />
+  <title>ReadLog — Personal Reading &amp; Discovery</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="on-home">
+  <!-- ==================== TOP NAVIGATION BAR ==================== -->
+  <header class="site-header transparent" id="siteHeader">
+    <div class="header-inner">
+      <div class="header-left">
+        <a href="#home" class="brand" id="brandLink" aria-label="ReadLog Home">
+          <svg class="brand-mark" viewBox="0 0 28 28" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true">
+            <rect x="4" y="3" width="14" height="22"></rect>
+            <path d="M18 5h6v20h-6"></path>
+            <path d="M8 9h6"></path>
+            <path d="M8 13h6"></path>
+          </svg>
+          <span class="brand-wordmark">ReadLog</span>
+        </a>
+
+        <nav class="primary-nav" id="primaryNav" aria-label="Main navigation">
+          <button type="button" class="nav-link active" data-page="home">Home</button>
+          <button type="button" class="nav-link" data-page="discover">Discover</button>
+          <button type="button" class="nav-link" data-page="library">My Books</button>
+          <button type="button" class="nav-link" data-page="history">Reading History</button>
+        </nav>
+      </div>
+
+      <div class="header-right">
+        <button type="button" class="header-icon-btn" id="quickSearchBtn" aria-label="Search library" title="Search library">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7.5"></circle>
+            <path d="m20.5 20.5-4.1-4.1"></path>
+          </svg>
+        </button>
+
+        <button type="button" class="btn btn-accent btn-sm header-add-btn" id="headerAddBookBtn">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <path d="M12 5v14M5 12h14"></path>
+          </svg>
+          <span>Add Book</span>
+        </button>
+
+        <button type="button" class="header-icon-btn mobile-nav-toggle" id="mobileNavToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileNavDrawer">
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M3 7h18M3 12h18M3 17h18"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <nav class="mobile-nav-drawer hidden" id="mobileNavDrawer" aria-label="Mobile navigation">
+      <button type="button" class="mobile-nav-link active" data-page="home">Home</button>
+      <button type="button" class="mobile-nav-link" data-page="discover">Discover</button>
+      <button type="button" class="mobile-nav-link" data-page="library">My Books</button>
+      <button type="button" class="mobile-nav-link" data-page="history">Reading History</button>
+    </nav>
+  </header>
+
+  <main class="page-main">
+    <!-- ==================== HOME PAGE (CINEMATIC BROWSING) ==================== -->
+    <section class="page-view" id="pageHome" data-page-view="home" aria-label="Home">
+      <!-- Featured Book Hero Banner -->
+      <div class="hero-section" id="featuredHero"></div>
+
+      <!-- Horizontal Independently Scrollable Collections -->
+      <div class="shelves-container" id="homeShelves"></div>
+    </section>
+
+    <!-- ==================== DISCOVER PAGE ==================== -->
+    <section class="page-view hidden" id="pageDiscover" data-page-view="discover" aria-label="Discover">
+      <div class="page-container">
+        <div class="section-page-header">
+          <div>
+            <p class="eyebrow">Explore Your Collection</p>
+            <h1 class="page-heading">Discover</h1>
+            <p class="page-subheading">Browse books currently in your library by genre, mood, and title.</p>
+          </div>
+
+          <div class="search-field discover-search">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7.5"></circle>
+              <path d="m20.5 20.5-4.1-4.1"></path>
+            </svg>
+            <input type="search" id="discoverSearchInput" placeholder="Search titles, authors, or genres..." aria-label="Search books to discover" autocomplete="off" />
+          </div>
+        </div>
+
+        <div class="chip-row" id="discoverGenreChips" role="tablist" aria-label="Filter by genre"></div>
+
+        <div id="discoverContent"></div>
+      </div>
+    </section>
+
+    <!-- ==================== MY BOOKS PAGE (MANAGEMENT) ==================== -->
+    <section class="page-view hidden" id="pageLibrary" data-page-view="library" aria-label="My Books">
+      <div class="page-container">
+        <div class="section-page-header">
+          <div>
+            <p class="eyebrow">Library Management</p>
+            <h1 class="page-heading">My Books</h1>
+            <p class="page-subheading" id="librarySummaryText">Manage every volume in your personal reading catalog.</p>
+          </div>
+
+          <div class="header-actions-group">
+            <button type="button" class="btn btn-ghost" id="restoreSamplesBtn" title="Restore default sample books">
+              Restore Samples
+            </button>
+            <button type="button" class="btn btn-accent" id="libraryAddBookBtn">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+                <path d="M12 5v14M5 12h14"></path>
+              </svg>
+              <span>Add Book</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Search, Genre & Status Filters -->
+        <div class="management-toolbar">
+          <div class="search-field">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7.5"></circle>
+              <path d="m20.5 20.5-4.1-4.1"></path>
+            </svg>
+            <input type="search" id="librarySearchInput" placeholder="Search by title, author, genre, or notes..." aria-label="Search my books" autocomplete="off" />
+          </div>
+
+          <div class="select-wrap">
+            <label for="libraryGenreSelect" class="sr-only">Filter by genre</label>
+            <select id="libraryGenreSelect" aria-label="Filter by genre">
+              <option value="all">All Genres</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="chip-row" id="libraryStatusFilters" role="tablist" aria-label="Filter by reading status">
+          <button type="button" class="chip active" data-status-filter="all" role="tab" aria-selected="true">All</button>
+          <button type="button" class="chip" data-status-filter="Currently Reading" role="tab" aria-selected="false">Currently Reading</button>
+          <button type="button" class="chip" data-status-filter="Completed" role="tab" aria-selected="false">Completed</button>
+          <button type="button" class="chip" data-status-filter="Want to Read" role="tab" aria-selected="false">Want to Read</button>
+          <button type="button" class="chip" data-status-filter="favourites" role="tab" aria-selected="false">Favourites</button>
+        </div>
+
+        <div class="management-grid" id="libraryGrid" aria-live="polite"></div>
+
+        <div class="empty-panel hidden" id="libraryEmptyState">
+          <h3 id="libraryEmptyTitle">No books found</h3>
+          <p id="libraryEmptyMessage">Try adjusting your search or filter criteria.</p>
+          <button type="button" class="btn btn-outline" id="libraryEmptyActionBtn">Clear Filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== READING HISTORY PAGE ==================== -->
+    <section class="page-view hidden" id="pageHistory" data-page-view="history" aria-label="Reading History">
+      <div class="page-container">
+        <div class="section-page-header">
+          <div>
+            <p class="eyebrow">Recorded From Your Library</p>
+            <h1 class="page-heading">Reading History</h1>
+            <p class="page-subheading">A real-time record of books you have finished and titles currently in progress.</p>
+          </div>
+        </div>
+
+        <div id="historyContent"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span class="footer-brand">ReadLog</span>
+      <span class="footer-note">Private reading catalog stored locally in your browser.</span>
+    </div>
+  </footer>
+
+  <!-- ==================== BOOK DETAILS MODAL ==================== -->
+  <div class="modal-backdrop hidden" id="detailsModal" role="dialog" aria-modal="true" aria-labelledby="detailsTitle">
+    <div class="modal-panel details-modal-panel">
+      <button type="button" class="modal-close-btn" id="closeDetailsBtn" aria-label="Close book details">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12"></path>
+        </svg>
+      </button>
+      <div id="detailsBody"></div>
+    </div>
+  </div>
+
+  <!-- ==================== ADD / EDIT BOOK MODAL ==================== -->
+  <div class="modal-backdrop hidden" id="bookModal" role="dialog" aria-modal="true" aria-labelledby="bookModalTitle">
+    <div class="modal-panel form-modal-panel">
+      <div class="modal-header">
+        <div>
+          <p class="eyebrow">Catalog Entry</p>
+          <h2 id="bookModalTitle">Add Book</h2>
+        </div>
+        <button type="button" class="modal-close-btn static-close" id="closeBookModalBtn" aria-label="Close form">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Mode Switcher (shown only when adding a new book) -->
+      <div class="modal-tabs" id="addBookTabs" role="tablist" aria-label="Add book options">
+        <button type="button" class="modal-tab active" data-modal-tab="search" role="tab" aria-selected="true" id="tabSearchOnline">
+          Search Online
+        </button>
+        <button type="button" class="modal-tab" data-modal-tab="manual" role="tab" aria-selected="false" id="tabEnterManual">
+          Enter Manually
+        </button>
+      </div>
+
+      <!-- Online Book Search Panel (Open Library API) -->
+      <section class="online-search-panel" id="onlineSearchPanel" aria-label="Online book search">
+        <form class="online-search-form" id="onlineSearchForm" novalidate>
+          <div class="search-field">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7.5"></circle>
+              <path d="m20.5 20.5-4.1-4.1"></path>
+            </svg>
+            <input
+              type="search"
+              id="onlineSearchInput"
+              placeholder="Search Open Library by title, author, or ISBN..."
+              aria-label="Search Open Library by title, author, or ISBN"
+              autocomplete="off"
+            />
+          </div>
+          <button type="submit" class="btn btn-accent" id="onlineSearchSubmitBtn">Search</button>
+        </form>
+
+        <div class="online-search-status" id="onlineSearchStatus" aria-live="polite"></div>
+
+        <div class="online-results-list" id="onlineResultsList"></div>
+
+        <div class="online-pagination hidden" id="onlinePagination">
+          <button type="button" class="btn btn-outline btn-sm" id="onlinePrevPageBtn">Previous</button>
+          <span class="online-page-info" id="onlinePageInfo">Page 1</span>
+          <button type="button" class="btn btn-outline btn-sm" id="onlineNextPageBtn">Next</button>
+        </div>
+      </section>
+
+      <form id="bookForm" class="hidden" novalidate>
+        <input type="hidden" id="bookId" />
+        <input type="hidden" id="bookIsbn" />
+        <input type="hidden" id="bookOpenLibraryKey" />
+        <input type="hidden" id="bookPublishYear" />
+        <input type="hidden" id="bookPublisher" />
+
+        <!-- Banner shown when prefilled from Open Library search -->
+        <div class="prefill-banner hidden" id="prefillBanner">
+          <div>
+            <strong>Prefilled from Open Library</strong>
+            <span id="prefillMetaText">Review details and choose your reading status before saving.</span>
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm" id="backToSearchBtn">Back to Results</button>
+        </div>
+
+        <!-- Inline duplicate warning banner -->
+        <div class="duplicate-banner hidden" id="duplicateBanner" role="alert"></div>
+
+        <div class="form-layout-top">
+          <div class="form-cover-preview" id="formCoverPreview" aria-label="Book cover preview"></div>
+
+          <div class="form-fields-col">
+            <div class="form-group">
+              <label for="bookTitle">Title <span class="req">*</span></label>
+              <input type="text" id="bookTitle" placeholder="e.g., Atomic Habits" maxlength="120" required />
+              <p class="field-error" id="titleError" aria-live="polite"></p>
+            </div>
+
+            <div class="form-group">
+              <label for="bookAuthor">Author <span class="req">*</span></label>
+              <input type="text" id="bookAuthor" placeholder="e.g., James Clear" maxlength="90" required />
+              <p class="field-error" id="authorError" aria-live="polite"></p>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="bookGenre">Genre <span class="req">*</span></label>
+                <input type="text" id="bookGenre" list="genreSuggestions" placeholder="e.g., Self-Help" maxlength="45" required />
+                <datalist id="genreSuggestions">
+                  <option value="Fiction"></option>
+                  <option value="Non-Fiction"></option>
+                  <option value="Self-Help"></option>
+                  <option value="History"></option>
+                  <option value="Fantasy"></option>
+                  <option value="Mystery"></option>
+                  <option value="Science"></option>
+                  <option value="Biography"></option>
+                  <option value="Philosophy"></option>
+                  <option value="Psychology"></option>
+                  <option value="Literary Fiction"></option>
+                  <option value="Essays"></option>
+                </datalist>
+                <p class="field-error" id="genreError" aria-live="polite"></p>
+              </div>
+
+              <div class="form-group">
+                <label for="bookStatus">Reading Status</label>
+                <select id="bookStatus">
+                  <option value="Want to Read">Want to Read</option>
+                  <option value="Currently Reading" selected>Currently Reading</option>
+                  <option value="Completed">Completed</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="bookCoverUrl">Cover Image URL <span class="optional">(optional)</span></label>
+          <input type="url" id="bookCoverUrl" placeholder="https://example.com/book-cover.jpg" />
+          <p class="field-hint">Leave blank to use a tailored typographic hardcover jacket.</p>
+        </div>
+
+        <div class="form-group">
+          <div class="progress-label-row">
+            <label for="bookProgress">Progress Percentage</label>
+            <span class="progress-value-label"><strong id="progressValueDisplay">0</strong>%</span>
+          </div>
+          <div class="progress-inputs-row">
+            <input type="range" id="bookProgress" min="0" max="100" step="1" value="0" aria-label="Reading progress slider" />
+            <input type="number" id="bookProgressNumber" min="0" max="100" value="0" aria-label="Reading progress number" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="bookNotes">Personal Notes <span class="optional">(optional)</span></label>
+          <textarea id="bookNotes" rows="3" placeholder="Reflections, key takeaways, or where you paused..." maxlength="1200"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="bookQuote">Favourite Quote <span class="optional">(optional)</span></label>
+          <textarea id="bookQuote" rows="2" placeholder="A passage worth remembering..." maxlength="600"></textarea>
+        </div>
+
+        <label class="checkbox-field" for="bookFavourite">
+          <input type="checkbox" id="bookFavourite" />
+          <span>Include in My Favourites</span>
+        </label>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" id="cancelBookModalBtn">Cancel</button>
+          <button type="submit" class="btn btn-accent" id="saveBookBtn">Save Book</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== DELETE CONFIRMATION MODAL ==================== -->
+  <div class="modal-backdrop hidden" id="deleteModal" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+    <div class="modal-panel delete-modal-panel">
+      <p class="eyebrow">Confirm Removal</p>
+      <h2 id="deleteModalTitle">Delete this book?</h2>
+      <p class="delete-copy">
+        Are you sure you want to permanently remove <strong id="deleteBookTitle">this book</strong> from your ReadLog catalog?
+      </p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" id="cancelDeleteBtn">Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirmDeleteBtn">Delete Book</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
